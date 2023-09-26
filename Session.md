@@ -5,10 +5,256 @@ Session module builds upon the net module allowing you to create sessions, and i
 * Net
 
 ### Documentation
-* [Methods](https://github.com/BahamaGames/BGMFTempWiki/wiki/_new#Methods)
+* [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#Events)
+	1. [Core](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#Core)
+		* ["starting"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#starting)
+		* ["preStart"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#preStart)
+		* ["started"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#started)
+		* ["stopping"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#stopping)
+		* ["preStop"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#preStop)
+		* ["stopped"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#stopped)
+	
+	2. [Socket](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#Socket)
+		* ["ready"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#ready)
+		* ["finish"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#finish)
+* [Options](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#Options)
+* [Methods](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#Methods)
+	1. [Basics](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#Basics)
+		* [.ready([status])](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#readystatus)
+		* [.everyoneIsReady()]()
+		* [.start([timer], [callback])](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#starttimer-callback)
+		* [.stop([timer], [callback])](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#stoptimer-callback)
+		* [.defineObjects(objects)]()
+		* [.defineInputs(callback)]()
+		* [.setPlayerObject(object)]()
+		* [.setOptions(opts)]()
 
-### Methods
-1. [Basic](https://github.com/BahamaGames/BGMFTempWiki/wiki/_new#Basic)
+&nbsp;
 
-### Basic
+# Events
+## Core
+### session.on("starting")
 
+Triggers when the session has been requested to start
+		
+| Argument | Type | Description |
+| --- | --- | --- |
+| timer | real | Time it takes in seconds before the session starts |
+		
+**Example:**
+```gml
+session.on("starting", function(t){show_debug_message($"Session starting in {t} secs");};
+```
+This assigns a callback function to the session `"starting"` event, displaying a message once it's triggered.
+
+### session.on("preStart")
+
+Triggers when the session is just about to start
+		
+**Example:**
+```gml
+session.on("preStart", function(t){show_debug_message("Session about to start");};
+```
+This assigns a callback function to the session `"preStart"` event, displaying a message once it's triggered.
+
+### session.on("started")
+
+Triggers when the session has started
+		
+**Example:**
+```gml
+session.on("started", function(t){show_debug_message("Session started");};
+```
+This assigns a callback function to the session `"started"` event, displaying a message once it's triggered.
+
+### session.on("stopping")
+
+Triggers when the session has been requested to stop
+		
+| Argument | Type | Description |
+| --- | --- | --- |
+| timer | real | Time it takes in seconds before the session stops |
+		
+**Example:**
+```gml
+session.on("stopping", function(t){show_debug_message($"Session stopping in {t} secs");};
+```
+This assigns a callback function to the session `"stopping"` event, displaying a message once it's triggered.
+
+### session.on("preStop")
+
+Triggers when the session is just about to stop
+		
+**Example:**
+```gml
+session.on("preStop", function(){show_debug_message("Session about to stop");};
+```
+This assigns a callback function to the session `"preStop"` event, displaying a message once it's triggered.
+
+### session.on("stopped")
+
+Triggers when the session has stopped
+		
+**Example:**
+```gml
+session.on("stopped", function(){show_debug_message("Session stopped");};
+```
+This assigns a callback function to the session `"stopped"` event, displaying a message once it's triggered.
+
+## Socket
+### socket.session.on("ready")
+
+Triggers when a player has toggled their `isReady` status
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| status | bool | Player's updated status |
+
+**Example:**
+```gml
+var socket = sockets[isHost];
+socket.session.on("ready", function(s){show_debug_message($"{displayName} has toggled their ready status to {s? "true: "false"}");};
+```
+This assigns a callback function to a socket session `"ready"` event, displaying a message once it's triggered.
+
+### socket.session.on("finish")
+
+Triggers when the player has finished their session, and is waiting for others. Their `isFinish` status is updated.
+
+> **NOTE:** <br /> This event is initiated automatically once the session `"stopping"` event has been triggered.
+
+**Example:**
+```gml
+var socket = sockets[isHost];
+socket.session.on("finish", function(s){show_debug_message($"{displayName} finished their session");};
+```
+This assigns a callback function to a socket session `"finish"` event, displaying a message once it's triggered.
+
+&nbsp;
+
+# Methods
+
+## Basics
+### .ready([status])
+
+Toggles session ready status. Will trigger [ready](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#ready) event.
+
+**Returns:** Session
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| status | bool | Set socket.session.ready status |
+
+**Example:**
+```gml
+socket.session.ready(true);
+```
+This sets the local socket session ready status to ready.
+
+&nbsp;
+
+### .everyoneIsReady()
+
+Returns whether all the connected sockets are ready.
+
+**Returns:** bool
+
+**Example:**
+```gml
+var sessionIsReady = socket.session.everyoneIsReady();
+```
+This checks to see if all players has readied up.
+
+&nbsp;
+
+### .start([timer], [callback])
+
+If the local socket `isHost`, sends a start session request with timer to players, else if the local socket is a player, attempts to start their session. 
+This function will trigger the [start]() events in described order.
+
+> **NOTE:** <br /> In most cases if the session hasnt been started as yet, the server should initiate it, otherwise if the player is joining an active session it's fine for them to start it manually.
+
+**Returns:** Session
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| [timer] | real | Time in milliseconds to start the session |
+| [callback] | Function | A one time callback to trigger during session `"started"` event |
+
+**Example:**
+```gml
+socket.session.start(90, function(){show_debug_message("Session started");});
+```
+This starts the session in 90 seconds triggering a callback during session event `"started"` that will show "Session started".
+
+&nbsp;
+
+&nbsp;
+
+### .stop([timer], [callback])
+
+If local socket `isHost` sends a stop session request with timer to players, else if the socket is a player stops their session. It should be
+noted in most cases if the session hasnt been stopped as yet, the server should initiate it, otherwise if the player lost connection or for whatever
+reason you wish to leave the session pre-maturely it's fine for them to stop it manually. This function will trigger the following events in specific
+order `"stopping", "preStop", "stopped"`.
+
+**Returns:** Session
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| [timer] | real | Time in milliseconds to stop the session |
+| [callback] | Function | A one time callback to trigger during session `"stopped"` event |
+
+**Example:**
+```gml
+socket.session.stop(90, function(){show_debug_message("Session stopped");});
+```
+This stops the session in 90 seconds triggering a callback during session event `"stopped"` that will show "Session stopped".
+
+### .defineObjects(schemas)
+
+Adds object(s) schema to session object introspector. To be managed. 
+
+> **NOTE:** <br /> Each schema should have a `bgName` key depicting which object it belongs to. The key-value can be either be the `object_index` or the string name. You're also able to pass in a key-value `bgIsPlayer` bool depicting if the object is of a player.
+
+**Returns:** Session
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| objects | Array<Struct> | An array of structs with variables of the instance you wish to sync |
+
+**Example:**
+```gml
+socket.session.defineObjects([
+	{
+		bgName: objPlayer, 
+		bgIsPlayer: true, 
+		hp: buffer_u8
+	}
+]);
+```
+This passes in a sechma of an object index objPlayer, also setting it as the player object.
+
+### .defineInputs(callback)
+
+**Returns:** Session
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| sampler | Function | A function used to sample local user's input |
+
+**Example:**
+```gml
+socket.session.defineInputs(function()
+{
+	right	= [buffer_bool, keyboard_check(vk_right)];
+	left	= [buffer_bool, keyboard_check(vk_left)];
+	up		= [buffer_bool, keyboard_check(vk_up)];
+	down	= [buffer_bool, keyboard_check(vk_down)];
+	shoot	= [buffer_bool, mouse_check_button(mb_left)];
+	mouseX	= [buffer_f32, mouse_x];
+	mouseY	= [buffer_f32, mouse_y];
+});
+```
+This passes in a function that samples player's input.
+&nbsp;
