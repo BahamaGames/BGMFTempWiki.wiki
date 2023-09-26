@@ -19,8 +19,10 @@ Session module builds upon the net module allowing you to create sessions, and i
 	2. [Socket](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#socket)
 		* ["ready"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#socketsessiononready)
 		* ["finish"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#socketsessiononfinish)
+* [Variables](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#variables)
 * [Options](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#options)
 * [Methods](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#methods)
+	* [.setOptions(opts)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessionsetoptionsopts)
 	* [.ready([status])](https://github.com/BahamaGames/BGMFTempWiki/wiki/session#sessionreadystatus)
 	* [.everyoneIsReady()](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessioneveryoneisready)
 	* [.start([timer], [callback])](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessionstarttimer-callback)
@@ -31,7 +33,6 @@ Session module builds upon the net module allowing you to create sessions, and i
 	* [.bindPlayer(socket, id)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#bindplayersocket-id)
 	* [.unbindPlayer(socket)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#unbindplayersocket)
 	* [.forEachInstance(obj)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#foreachinstanceobj-callback-arg)
-	* [.setOptions(opts)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessionsetoptionsopts)
 &nbsp;
 
 # Events
@@ -135,7 +136,45 @@ socket.session.on("finish", function(s){show_debug_message($"{displayName} finis
 This assigns a callback function to a socket session `"finish"` event, displaying a message once it's triggered.
 ***
 &nbsp;
+# Variables
+| Key | Type | Description | RemoteAccess|
+| --- | --- | --- | --- |
+| state | string | The current state the session is in. `"starting", "started", "stopping", "stopped"` | false |
+| realFrame | real | The total amount of frames ran | false |
+| localFrame | real | The total amount of frames processed locally | false |
+| remoteFrame | real | The last recieved frame from remote connections | false |
+| localFrameAdvantage | real | The advantage difference between localFrame and remoteFrame | false |
+| remoteFrameAdvantage | real | The advantage difference between remoteFrame and localFrame | false |
+| rift | float | The average difference between `localFrameAdvantage`, and `remoteFrameAdvantage` | false |
+| maxPredictions | real | The maximum amount of predictions the player can make | false |
+| instanceIds | struct | A struct containing all managed instance `bgId` | false |
+| startTime | real | The time the session was schedule to start | false |
+| time | real | The estimated sync current time of the session | false |
+| startCounter | real | | false |
+| room | Object Assest | Current room you're in | false |
+| roomName | string | Current room name that you're in | false |
+| debugStats | struct | A struct with details about the session | false |
+| finalized | bool | Depicts whether or not the session was finalized | false |
+| prototype | Server or Socket | Interface to the caller class `Socket` or `Server`| false |
+| net | Net | Interface to the `prototype.net` | false |
+| isHost | bool | Depicts whether or not the socket is the host | true |
+| isReady | bool | Depicts whether or not the socket is ready | true |
+| isFinish | bool | Depicts whether or not the socket has finished their session | true |
+| player | Object Instance | Sockets player instance `socket.player` | true |
+***
+&nbsp;
 # Options
+
+| Key | Type | Description | Default Value
+| --- | --- | --- | --- |
+| userStepEvent | real | User event index that all instances simulate their step event. | 0 |
+| riftSlowInterval | real | | 0 |
+| riftSlowThreshold | real | | 0 |
+| frameSkipEnabled | bool | Whether or not to process an additional frame if the game is running below 60fps. | true |
+| maxInputsPerPacket | real | How many inputs can be bundled up to send to the server. | 20 |
+| maxPredictions | real | How far ahead can the local player progress without remote state. | 300 |
+| maxInstanceReactivationPerTick | real | In the case of creating an instance before the session was finalized, and instance's where cached. How many instance's to reactive per tick. | 20 |
+| processServerInput | bool | Whether or not the server should process their own local inputs. | false |
 
 ***
 &nbsp;
@@ -209,7 +248,7 @@ socket.session.stop(90, function(){show_debug_message("Session stopped");});
 ```
 This stops the session in 90 seconds triggering a callback during session event `"stopped"` that will show "Session stopped".
 ***
-### .defineObjects(schemas)
+### .session.defineObjects(schemas)
 
 Adds object(s) schema to session object introspector. To be managed. 
 
