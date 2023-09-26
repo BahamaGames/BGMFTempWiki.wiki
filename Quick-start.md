@@ -1,5 +1,5 @@
 # Establishing a connection
-### Net class
+### Net
 Create a net class to create sockets.
 ```gml
 net = new Net();
@@ -30,4 +30,37 @@ socket
 .on("connection", function(s){net.log($"{s.displayName} has joined the server");});
 .on("ready", function(){net.log($"Im ready to send stuff to server {sockets[0].displayName}");});
 .connect("127.0.0.1:30000");
+```
+
+# Sending packets
+Host or Server socket is always indexed 0. We use a boolean ```isHost``` 0 or 1 to select appropriate index.
+```gml
+var
+socket_ = socket.sockets[socket.isHost];
+buffer = buffer_create(1, buffer_fixed, 0);
+
+buffer_write(buffer, buffer_u8, 0);
+```
+
+Send a json packet to the socket
+```gml
+socket_.sendJson({text: "Test message"});
+```
+Send a binary packet to the socket
+```gml
+socket_.sendBuffer(buffer, buffer_get_size(buffer));
+```
+
+# Reading packets
+Read all packets. ```payload``` is a struct with {type: "json" | "buffer", payload: data}
+```gml
+socket.on("data", function(payload, socket){net.log($"{socket.displayName} sent {payload}");})
+```
+
+Read packets from a specific socket
+```gml
+var socket_ = socket.sockets[socket.isHost];
+socket_
+.on("json", function(payload){net.log($"{displayName} sent {payload}");})
+.on("buffer", function(payload){net.log($"{displayName} sent {payload}");})
 ```
