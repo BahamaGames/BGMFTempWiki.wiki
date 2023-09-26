@@ -20,18 +20,17 @@ Session module builds upon the net module allowing you to create sessions, and i
 * [Options](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#options)
 * [Methods](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#methods)
 	1. [Basics](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#basics)
-		* [.ready([status])](https://github.com/BahamaGames/BGMFTempWiki/wiki/session#readystatus)
-		* [.everyoneIsReady()](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#everyoneisready)
-		* [.start([timer], [callback])](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#starttimer-callback)
-		* [.stop([timer], [callback])](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#stoptimer-callback)
-		* [.defineObjects(objects)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#defineobjectsobjects)
-		* [.defineInputs(callback)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#defineinputscallback)
-		* [.setPlayerObject(obj)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#setplayerobjectobj)
+		* [.ready([status])](https://github.com/BahamaGames/BGMFTempWiki/wiki/session#sessionreadystatus)
+		* [.everyoneIsReady()](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessioneveryoneisready)
+		* [.start([timer], [callback])](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessionstarttimer-callback)
+		* [.stop([timer], [callback])](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessionstoptimer-callback)
+		* [.defineObjects(objects)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessiondefineobjectsobjects)
+		* [.defineInputs(callback)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessiondefineinputscallback)
+		* [.setPlayerObject(obj)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessionsetplayerobjectobj)
 		* [.bindPlayer(socket, id)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#bindplayersocket-id)
 		* [.unbindPlayer(socket)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#unbindplayersocket)
 		* [.forEachInstance(obj)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#foreachinstanceobj-callback-arg)
-		
-		* [.setOptions(opts)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#setoptionsopts)
+		* [.setOptions(opts)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessionsetoptionsopts)
 
 &nbsp;
 
@@ -142,7 +141,7 @@ This assigns a callback function to a socket session `"finish"` event, displayin
 # Methods
 
 ## Basics
-### .ready([status])
+### .session.ready([status])
 
 Toggles session ready status. Will trigger [ready](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#ready) event.
 
@@ -160,7 +159,7 @@ This sets the local socket session ready status to ready.
 
 &nbsp;
 
-### .everyoneIsReady()
+### .session.everyoneIsReady()
 
 Returns whether all the connected sockets are ready.
 
@@ -174,7 +173,7 @@ This checks to see if all players has readied up.
 
 &nbsp;
 
-### .start([timer], [callback])
+### .session.start([timer], [callback])
 
 If the local socket `isHost`, sends a start session request with timer to players, else if the local socket is a player, attempts to start their session. 
 This function will trigger the [start]() events in described order.
@@ -198,7 +197,7 @@ This starts the session in 90 seconds triggering a callback during session event
 
 &nbsp;
 
-### .stop([timer], [callback])
+### .session.stop([timer], [callback])
 
 If local socket `isHost` sends a stop session request with timer to players, else if the socket is a player stops their session. It should be
 noted in most cases if the session hasnt been stopped as yet, the server should initiate it, otherwise if the player lost connection or for whatever
@@ -246,7 +245,7 @@ Maps player's input to a buffer constant, and function that returns a state of t
 
 > **NOTE:** <br /> The buffer constant should encompass the input value.
 
-### socket.session.defineInputs(callback)
+### .session.defineInputs(callback)
 
 **Returns:** Session
 
@@ -271,7 +270,7 @@ This passes in a function that samples player's input.
 
 Sets the internal player object index to the passed object asset.
 
-### socket.session.setPlayerObject(callback)
+### .session.setPlayerObject(callback)
 
 **Returns:** Session
 
@@ -289,7 +288,7 @@ Assigns the provided socket `.player` key the instance id
 
 > **NOTE:** <br /> This method is scopped to the socket directly rather than socket.session.
 
-### socket.bindPlayer(socket, id)
+### .bindPlayer(socket, id)
 
 **Returns:** Socket
 
@@ -308,7 +307,7 @@ Unset the socket's `.player` key
 
 > **NOTE:** <br /> This method is scopped to the socket directly rather than socket.session.
 
-### socket.unbindPlayer(socket)
+### .unbindPlayer(socket)
 
 **Returns:** Id.Instance Player's `.player` instance
 
@@ -318,7 +317,7 @@ Unset the socket's `.player` key
 
 **Example:**
 ```gml
-instance_destroy(socket.ubindPlayer(sockets[socket.isHost]));
+instance_destroy(socket.unbindPlayer(sockets[socket.isHost]));
 ```
 This passes in a socket at index 0, or 1 depending on if the local socket `isHost` or not to unbind their objPlayer instance destroying it aswell.
 
@@ -326,13 +325,13 @@ Iterates over provided objects instances executing the callback. Can optional pr
 
 > **NOTE:** <br /> This method is scopped to the socket directly rather than socket.session, and the callback function will be executed within the objects scope
 
-### socket.forEachInstance(obj, callback, [arg])
+### .forEachInstance(obj, callback, [arg])
 
 **Returns:** real Amount of instances that were ran
 
 | Argument | Type | Description |
 | --- | --- | --- |
-| obj | Object Asset | all | Object index to iterate over, can also pass in `all` |
+| obj | Object Asset or all | Object index to iterate over, can also pass in `all` |
 | callback | Function | Function to execute |
 | arg | any | Value to pass through function
 
@@ -347,5 +346,4 @@ socket.forEachInstance(objPlayer, function(uuid)
 }, socket.uuid);
 ```
 This passes in a objPlayer object, and a callback function that checks whether the instance id equals to the `socket.uuid`.
-&nbsp;
 &nbsp;
