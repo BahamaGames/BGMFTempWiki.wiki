@@ -26,7 +26,11 @@ Session module builds upon the net module allowing you to create sessions, and i
 		* [.stop([timer], [callback])](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#stoptimer-callback)
 		* [.defineObjects(objects)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#defineobjectsobjects)
 		* [.defineInputs(callback)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#defineinputscallback)
-		* [.setPlayerObject(object)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#setplayerobjectobject)
+		* [.setPlayerObject(obj)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#setplayerobjectobj)
+		* [.bindPlayer(socket, id)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#bindplayersocket-id)
+		* [.unbindPlayer(socket)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#unbindplayersocket)
+		* [.forEachInstance(obj)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#foreachinstanceobj-callback-arg)
+		
 		* [.setOptions(opts)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#setoptionsopts)
 
 &nbsp;
@@ -132,6 +136,9 @@ This assigns a callback function to a socket session `"finish"` event, displayin
 
 &nbsp;
 
+# Options
+
+
 # Methods
 
 ## Basics
@@ -235,7 +242,11 @@ socket.session.defineObjects([
 ```
 This passes in a sechma of an object index objPlayer, also setting it as the player object.
 
-### .defineInputs(callback)
+Maps player's input to a buffer constant, and function that returns a state of the input
+
+> **NOTE:** <br /> The buffer constant should encompass the input value.
+
+### socket.session.defineInputs(callback)
 
 **Returns:** Session
 
@@ -257,4 +268,84 @@ socket.session.defineInputs(function()
 });
 ```
 This passes in a function that samples player's input.
+
+Sets the internal player object index to the passed object asset.
+
+### socket.session.setPlayerObject(callback)
+
+**Returns:** Session
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| obj | Object Asset | Object asset to set as managed player object |
+
+**Example:**
+```gml
+socket.session.setPlayerObject(objPlayer);
+```
+This passes in a object asset named objPlayer to set as player's object.
+
+Assigns the provided socket `.player` key the instance id
+
+> **NOTE:** <br /> This method is scopped to the socket directly rather than socket.session.
+
+### socket.bindPlayer(socket, id)
+
+**Returns:** Socket
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| socket | Socket | Socket to bind instance too |
+| id | Object Instance | Player instance id to bind to socket | 
+
+**Example:**
+```gml
+socket.bindPlayer(sockets[socket.isHost], instance_create_depth(0, 0, 0, objPlayer));
+```
+This passes in a socket at index 0, or 1 depending on if the local socket `isHost` or not then binds a newly created objPlayer instance to it.
+
+Unset the socket's `.player` key
+
+> **NOTE:** <br /> This method is scopped to the socket directly rather than socket.session.
+
+### socket.unbindPlayer(socket)
+
+**Returns:** Id.Instance Player's `.player` instance
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| socket | Socket | Socket to unbind instance |
+
+**Example:**
+```gml
+instance_destroy(socket.ubindPlayer(sockets[socket.isHost]));
+```
+This passes in a socket at index 0, or 1 depending on if the local socket `isHost` or not to unbind their objPlayer instance destroying it aswell.
+
+Iterates over provided objects instances executing the callback. Can optional provide an argument to pass through.
+
+> **NOTE:** <br /> This method is scopped to the socket directly rather than socket.session, and the callback function will be executed within the objects scope
+
+### socket.forEachInstance(obj, callback, [arg])
+
+**Returns:** real Amount of instances that were ran
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| obj | Object Asset | all | Object index to iterate over, can also pass in `all` |
+| callback | Function | Function to execute |
+| arg | any | Value to pass through function
+
+**Example:**
+```gml
+socket.forEachInstance(objPlayer, function(uuid)
+{
+	if(bgId == uuid)
+	{
+		//Is local instance
+	}
+}, socket.uuid);
+```
+This passes in a objPlayer object, and a callback function that checks whether the instance id equals to the `socket.uuid`.
+&nbsp;
 &nbsp;
