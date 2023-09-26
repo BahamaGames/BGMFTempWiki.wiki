@@ -10,3 +10,6 @@ The core framework functionality is centered around ```events``` similar to js E
 
 # Documentation
 * [Quick start](https://github.com/BahamaGames/BGMFTempWiki/wiki/Quick-start)
+
+# Modules
+* [Session](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session)
