@@ -1,8 +1,10 @@
 ### About
 Session module builds upon the net module allowing you to create sessions, and introduces the core functionality to grouping, instance sync methods.
+&nbsp;
 
 ### Prerequisite Modules
 * Net
+&nbsp;
 
 ### Documentation
 * [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#events)
@@ -19,19 +21,17 @@ Session module builds upon the net module allowing you to create sessions, and i
 		* ["finish"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#socketsessiononfinish)
 * [Options](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#options)
 * [Methods](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#methods)
-	1. [Basics](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#basics)
-		* [.ready([status])](https://github.com/BahamaGames/BGMFTempWiki/wiki/session#sessionreadystatus)
-		* [.everyoneIsReady()](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessioneveryoneisready)
-		* [.start([timer], [callback])](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessionstarttimer-callback)
-		* [.stop([timer], [callback])](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessionstoptimer-callback)
-		* [.defineObjects(objects)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessiondefineobjectsobjects)
-		* [.defineInputs(callback)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessiondefineinputscallback)
-		* [.setPlayerObject(obj)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessionsetplayerobjectobj)
-		* [.bindPlayer(socket, id)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#bindplayersocket-id)
-		* [.unbindPlayer(socket)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#unbindplayersocket)
-		* [.forEachInstance(obj)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#foreachinstanceobj-callback-arg)
-		* [.setOptions(opts)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessionsetoptionsopts)
-
+	* [.ready([status])](https://github.com/BahamaGames/BGMFTempWiki/wiki/session#sessionreadystatus)
+	* [.everyoneIsReady()](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessioneveryoneisready)
+	* [.start([timer], [callback])](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessionstarttimer-callback)
+	* [.stop([timer], [callback])](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessionstoptimer-callback)
+	* [.defineObjects(objects)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessiondefineobjectsobjects)
+	* [.defineInputs(callback)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessiondefineinputscallback)
+	* [.setPlayerObject(obj)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessionsetplayerobjectobj)
+	* [.bindPlayer(socket, id)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#bindplayersocket-id)
+	* [.unbindPlayer(socket)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#unbindplayersocket)
+	* [.forEachInstance(obj)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#foreachinstanceobj-callback-arg)
+	* [.setOptions(opts)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessionsetoptionsopts)
 &nbsp;
 
 # Events
@@ -49,6 +49,7 @@ Triggers when the session has been requested to start
 session.on("starting", function(t){show_debug_message($"Session starting in {t} secs");};
 ```
 This assigns a callback function to the session `"starting"` event, displaying a message once it's triggered.
+***
 
 ### session.on("preStart")
 
@@ -59,7 +60,7 @@ Triggers when the session is just about to start
 session.on("preStart", function(t){show_debug_message("Session about to start");};
 ```
 This assigns a callback function to the session `"preStart"` event, displaying a message once it's triggered.
-
+***
 ### session.on("started")
 
 Triggers when the session has started
@@ -69,7 +70,7 @@ Triggers when the session has started
 session.on("started", function(t){show_debug_message("Session started");};
 ```
 This assigns a callback function to the session `"started"` event, displaying a message once it's triggered.
-
+***
 ### session.on("stopping")
 
 Triggers when the session has been requested to stop
@@ -83,7 +84,7 @@ Triggers when the session has been requested to stop
 session.on("stopping", function(t){show_debug_message($"Session stopping in {t} secs");};
 ```
 This assigns a callback function to the session `"stopping"` event, displaying a message once it's triggered.
-
+***
 ### session.on("preStop")
 
 Triggers when the session is just about to stop
@@ -93,7 +94,7 @@ Triggers when the session is just about to stop
 session.on("preStop", function(){show_debug_message("Session about to stop");};
 ```
 This assigns a callback function to the session `"preStop"` event, displaying a message once it's triggered.
-
+***
 ### session.on("stopped")
 
 Triggers when the session has stopped
@@ -103,7 +104,7 @@ Triggers when the session has stopped
 session.on("stopped", function(){show_debug_message("Session stopped");};
 ```
 This assigns a callback function to the session `"stopped"` event, displaying a message once it's triggered.
-
+***
 ## Socket
 ### socket.session.on("ready")
 
@@ -119,7 +120,7 @@ var socket = sockets[isHost];
 socket.session.on("ready", function(s){show_debug_message($"{displayName} has toggled their ready status to {s? "true: "false"}");};
 ```
 This assigns a callback function to a socket session `"ready"` event, displaying a message once it's triggered.
-
+***
 ### socket.session.on("finish")
 
 Triggers when the player has finished their session, and is waiting for others. Their `isFinish` status is updated.
@@ -132,15 +133,14 @@ var socket = sockets[isHost];
 socket.session.on("finish", function(s){show_debug_message($"{displayName} finished their session");};
 ```
 This assigns a callback function to a socket session `"finish"` event, displaying a message once it's triggered.
-
+***
 &nbsp;
-
 # Options
 
-
+***
+&nbsp;
 # Methods
 
-## Basics
 ### .session.ready([status])
 
 Toggles session ready status. Will trigger [ready](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#ready) event.
@@ -156,9 +156,7 @@ Toggles session ready status. Will trigger [ready](https://github.com/BahamaGame
 socket.session.ready(true);
 ```
 This sets the local socket session ready status to ready.
-
-&nbsp;
-
+***
 ### .session.everyoneIsReady()
 
 Returns whether all the connected sockets are ready.
@@ -170,9 +168,7 @@ Returns whether all the connected sockets are ready.
 var sessionIsReady = socket.session.everyoneIsReady();
 ```
 This checks to see if all players has readied up.
-
-&nbsp;
-
+***
 ### .session.start([timer], [callback])
 
 If the local socket `isHost`, sends a start session request with timer to players, else if the local socket is a player, attempts to start their session. 
@@ -192,11 +188,7 @@ This function will trigger the [start]() events in described order.
 socket.session.start(90, function(){show_debug_message("Session started");});
 ```
 This starts the session in 90 seconds triggering a callback during session event `"started"` that will show "Session started".
-
-&nbsp;
-
-&nbsp;
-
+***
 ### .session.stop([timer], [callback])
 
 If local socket `isHost` sends a stop session request with timer to players, else if the socket is a player stops their session. It should be
@@ -216,7 +208,7 @@ order `"stopping", "preStop", "stopped"`.
 socket.session.stop(90, function(){show_debug_message("Session stopped");});
 ```
 This stops the session in 90 seconds triggering a callback during session event `"stopped"` that will show "Session stopped".
-
+***
 ### .defineObjects(schemas)
 
 Adds object(s) schema to session object introspector. To be managed. 
@@ -240,7 +232,7 @@ socket.session.defineObjects([
 ]);
 ```
 This passes in a sechma of an object index objPlayer, also setting it as the player object.
-
+***
 Maps player's input to a buffer constant, and function that returns a state of the input
 
 > **NOTE:** <br /> The buffer constant should encompass the input value.
@@ -267,7 +259,7 @@ socket.session.defineInputs(function()
 });
 ```
 This passes in a function that samples player's input.
-
+***
 Sets the internal player object index to the passed object asset.
 
 ### .session.setPlayerObject(callback)
@@ -283,7 +275,7 @@ Sets the internal player object index to the passed object asset.
 socket.session.setPlayerObject(objPlayer);
 ```
 This passes in a object asset named objPlayer to set as player's object.
-
+***
 Assigns the provided socket `.player` key the instance id
 
 > **NOTE:** <br /> This method is scopped to the socket directly rather than socket.session.
@@ -302,7 +294,7 @@ Assigns the provided socket `.player` key the instance id
 socket.bindPlayer(sockets[socket.isHost], instance_create_depth(0, 0, 0, objPlayer));
 ```
 This passes in a socket at index 0, or 1 depending on if the local socket `isHost` or not then binds a newly created objPlayer instance to it.
-
+***
 Unset the socket's `.player` key
 
 > **NOTE:** <br /> This method is scopped to the socket directly rather than socket.session.
@@ -320,7 +312,7 @@ Unset the socket's `.player` key
 instance_destroy(socket.unbindPlayer(sockets[socket.isHost]));
 ```
 This passes in a socket at index 0, or 1 depending on if the local socket `isHost` or not to unbind their objPlayer instance destroying it aswell.
-
+***
 Iterates over provided objects instances executing the callback. Can optional provide an argument to pass through.
 
 > **NOTE:** <br /> This method is scopped to the socket directly rather than socket.session, and the callback function will be executed within the objects scope
@@ -346,4 +338,4 @@ socket.forEachInstance(objPlayer, function(uuid)
 }, socket.uuid);
 ```
 This passes in a objPlayer object, and a callback function that checks whether the instance id equals to the `socket.uuid`.
-&nbsp;
+***
