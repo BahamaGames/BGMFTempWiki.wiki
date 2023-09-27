@@ -1,6 +1,6 @@
 ### About
 StateInterpolation module builds upon the session module allowing you to synchronize instances within a grid.
-All [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#events), [Options and Variables](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#optionsandvariables), [Method]() are scopped to the session.
+All [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#events), [Options and Variables](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#options-and-variables), [Method]() are scopped to the session.
 &nbsp;
 
 ### Prerequisite Modules
@@ -17,7 +17,7 @@ All [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation
 	* ["instanceDestroy"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononinstancedestroy)
 	* ["processInputs"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononprocessinputs)
 	* ["validateInput"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononvalidateinput)
-* [Options and Variables](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#optionsandvariables)
+* [Options and Variables](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#options-and-variables)
 * [Functions]()
 * [Methods](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#methods)
 	* [.instanceInit(opts)](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessionsetoptionsopts)
