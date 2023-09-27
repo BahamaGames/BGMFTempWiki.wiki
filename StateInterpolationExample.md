@@ -9,7 +9,9 @@ An example of using the [Session](), and [StateInterpolation]() module in a more
 	* [UserEvent1](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolationExample#manager-user-event-1)
 	* [Create](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolationExample#manager-create-event)
 	* [DrawGui](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolationExample#manager-draw-gui-event)
-2. [Player](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolationExample#manager)
+2. [Player](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolationExample#player)
+	* [Create](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolationExample#player-create-event)
+    * [UserEvent0](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolationExample#player-user-event-0)
 
 # Manager
 ## Manager Room Start Event
@@ -121,4 +123,28 @@ with(socket)
 		.drawText($"Ping: {self[$ "ping"] ?? 0}")
 	}, net);
 }
+```
+***
+## Player Create Event
+```gml
+hp = 100;
+objStateInterpolationManagerDemo.socket.instanceInit(id, SI_INSTANCE_INIT_FLAGS.IS_PLAYER);
+```
+***
+## Player User Event 0
+```gml
+if(bgHasProcessed()) exit;
+
+if(!bgIsRemote)
+{
+	if(shoot)
+	{
+		var dir = point_direction(x, y, mouseX, mouseY);
+		x += lengthdir_x(5, dir);// (right - left) * 5;
+		y += lengthdir_y(5, dir);//(down - up) * 5
+	}
+}
+else objStateInterpolationManagerDemo.socket.instanceLerp(id);
+
+objStateInterpolationManagerDemo.socket.instanceUpdate(id);
 ```
