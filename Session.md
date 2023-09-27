@@ -179,7 +179,26 @@ This assigns a callback function to a socket session `"finish"` event, displayin
 ***
 &nbsp;
 # Methods
+### .session.setOptions(opts)
 
+Sets session options.
+
+> **NOTE:** <br /> Options should be set before finalization, and starting, and the keys should be used for **READ ONLY** purposes.
+
+**Returns:** Session
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| opts| struct | Options to update |
+
+**Example:**
+```gml
+socket.session.setOptions({
+    userStepEvent: 1
+});
+```
+This changed the `userStepEvent` from it's default value 0 to 1.
+***
 ### .session.ready([status])
 
 Toggles session ready status. Will trigger [ready](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#ready) event.
