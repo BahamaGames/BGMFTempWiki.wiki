@@ -1,4 +1,4 @@
-An example of using the [Session](), and [StateInterpolation]() module in a more define context. Create an object and place the following snipits within.
+An example of using the [Session](), and [StateInterpolation]() module in a more define context.
 ***
 
 # Events
@@ -14,6 +14,7 @@ An example of using the [Session](), and [StateInterpolation]() module in a more
     * [UserEvent0](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolationExample#player-user-event-0)
 
 # Manager
+Create a object named `objStateInterpolationManagerDemo` and place the following events within it
 ## Manager Room Start Event
 ```gml
 bg_instance_pool_on_room_start();
@@ -125,6 +126,8 @@ with(socket)
 }
 ```
 ***
+## Player
+Create a object named `objPlayerStateInterpolationDemo` and place the following events within it.
 ## Player Create Event
 ```gml
 hp = 100;
