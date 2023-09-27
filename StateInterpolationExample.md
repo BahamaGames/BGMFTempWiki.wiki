@@ -2,24 +2,27 @@ An example of using the [Session](), and [StateInterpolation]() module in a more
 ***
 
 # Events
-   * [Room Start](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolationExample#room-start)
-   * [Room End](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolationExample#room-end)
-   * [UserEvent0]()
-   * [UserEvent1]()
-   * [Create]()
-   * [DrawGui]()
+1. [Manager](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolationExample#manager)
+	* [Room Start](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolationExample#manager-room-start-event)
+	* [Room End](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolationExample#manager-room-end-event)
+	* [UserEvent0](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolationExample#manager-user-event-0)
+	* [UserEvent1](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolationExample#manager-user-event-1)
+	* [Create](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolationExample#manager-create-event)
+	* [DrawGui](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolationExample#manager-draw-gui-event)
+2. [Player](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolationExample#manager)
 
-## Room Start
+# Manager
+## Manager Room Start Event
 ```gml
 bg_instance_pool_on_room_start();
 ```
 ***
-## Room End
+## Manager Room End Event
 ```gml
 bg_instance_pool_on_room_end();
 ```
 ***
-## User Event 0
+## Manager User Event 0
 ```gml
 socket
 .session
@@ -42,7 +45,7 @@ socket
 })
 ```
 ***
-## User Event 1
+## Manager User Event 1
 ```
 if(socket.session.setOptions({connectionIsDirect: true, processServerInput: true}).isHost)
 {
@@ -69,7 +72,7 @@ else {
 }
 ```
 ***
-## Create
+## Manager Create Event
 ```gml
 net	 = new Net(Session, StateInterpolation);
 
@@ -97,7 +100,7 @@ event_user(1);
 ```
 ***
 
-## Draw GUI
+## Manager Draw GUI Event
 ```gml
 with(socket)
 {
