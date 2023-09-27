@@ -13,3 +13,4 @@ The core framework functionality is centered around ```events``` similar to js E
 
 # Modules
 * [Session](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session)
+* [StateInterpolation](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation)
