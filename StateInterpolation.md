@@ -179,7 +179,7 @@ This assigns a callback function to the session `"validateInput"` event. Since a
 check the input state returning a bool on if we should process their input or not. In this case we accept their input's as is.
 ***
 # Options and Variables
-The following options can be set using [session.setOptions()](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessionsetoptionsopts), the variables can also be used for read purposes.
+The following options can be set using [session.setOptions()](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessionsetoptionsopts), the variables can also be used for ***READ ONLY*** purposes.
 | Key-Variable | Type | Description | Default Value |
 | --- | --- | --- | --- |
 | connectionIsDirect | bool | Whether the connection between server, and client is direct | true |
@@ -195,4 +195,3 @@ The following options can be set using [session.setOptions()](https://github.com
 | serverTickrate | real | How often should the server send state updates to players | `game_get_speed(gamespeed_fps)` |
 | clientFps | real | How fast should the client update it's state | `game_get_speed(gamespeed_fps)` |
 | clientTickrate | real | How often should the client send their inputs to the server | `game_get_speed(gamespeed_fps)` |
-***
