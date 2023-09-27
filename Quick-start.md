@@ -4,7 +4,7 @@ Create a net class to create sockets.
 ```gml
 net = new Net();
 ```
-
+***
 ### Server
 Create a server that listens on port ```30000``` outputing log messages depending on a socket connection.
 ```gml
@@ -18,7 +18,7 @@ socket
 })
 .listen(30000, function(){net.log($"Server listening on port {port}");});
 ```
-
+***
 ### Client
 Create a client that will attempt to connect to local server at port ```30000``` outputting log messages if connection is successful. We'll also re attempt connection if the connection either closed, or was unsuccessful.
 ```gml
@@ -31,7 +31,7 @@ socket
 .on("ready", function(){net.log($"Im ready to send stuff to server {sockets[0].displayName}");});
 .connect("127.0.0.1:30000");
 ```
-
+***
 # Sending packets
 Host or Server socket is always indexed 0. We use a boolean ```isHost``` 0 or 1 to select appropriate index.
 ```gml
@@ -50,7 +50,7 @@ Send a binary packet to the socket
 ```gml
 socket_.sendBuffer(buffer, buffer_get_size(buffer));
 ```
-
+***
 # Reading packets
 Read all packets. ```payload``` is a struct with {type: "json" | "buffer", payload: data}
 ```gml
@@ -64,3 +64,4 @@ socket_
 .on("json", function(payload){net.log($"{displayName} sent {payload}");})
 .on("buffer", function(payload){net.log($"{displayName} sent {payload}");})
 ```
+***
