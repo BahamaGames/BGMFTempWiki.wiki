@@ -9,6 +9,7 @@ All [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation
 
 ### Documentation
 * [Initiate](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#initiate)
+* [Enums](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#enums)
 * [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#events)
 	* ["step"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononstep)
 	* ["playerReconcile"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononplayerreconcile)
@@ -31,6 +32,34 @@ All [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation
 ```gml
 net = new Net(Session, StateInterpolation)
 ```
+***
+# Enums
+| SI_CHUNK |
+| --- |
+| Access a chunk within the grid data |
+
+| Constant | Description | Example |
+| --- | --- | --- |
+| X | The chunk's x index within the grid array | grid[inst.bgChunkId[SI_CHUNK.X]] |
+| Y | The chunk's y index within the grid array | grid[inst.bgChunkId[SI_CHUNK.X], inst.bgChunkId[SI_CHUNK.Y]] |
+| INSTANCES | The chunk's instance list within the grid array | grid[inst.bgChunkId[SI_CHUNK.X], inst.bgChunkId[SI_CHUNK.Y]][SI_CHUNK.INSTANCES] |
+| PLAYERS | The chunk's player list within the grid array | grid[inst.bgChunkId[SI_CHUNK.X], inst.bgChunkId[SI_CHUNK.Y]][SI_CHUNK.PLAYERS] |
+
+| SI_INSTANCE_INIT_FLAGS |
+| --- |
+| Assigns flags to instances to control how they should be managed |
+
+| Constant | Description |
+| --- | --- |
+| MASK | Mask for all related bitflags |
+| RELOAD_ROOM_INSTANCE | Set whether to reload instance's that were placed within the room via the room editor |
+| SYNC | Set whether to sync the instance state |
+| ONE_TIME_SYNC | Set whether to only sync the instance once per player |
+| IS_PLAYER | A composite flag of SYNC + RECONCILIATE + INTERPOLATE |
+| IS_PROJECTILE | A composite flag of ONE_TIME_SYNC |
+| INTERPOLATE | Set whether the instance should interpolate between states `(ONLY EFFECTS PLAYER INSTANCES)` |
+| RECONCILIATE | Set whether the instance should reconcile with the server `(ONLY EFFECTS PLAYER INSTANCES)` |
+| EXTRAPOLATE | Set whether the instance should extrapolate their state |
 ***
 # Events
 ### session.on("step")
