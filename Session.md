@@ -3,8 +3,11 @@ Session module builds upon the net module allowing you to create sessions, and i
 &nbsp;
 
 ### Prerequisite Modules
-* Net
+* [Net](https://github.com/BahamaGames/BGMFTempWiki/wiki/Net)
 &nbsp;
+
+### Sync Modules
+* [StateInterpolation](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation)
 
 ### Documentation
 * [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#events)
