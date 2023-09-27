@@ -1,6 +1,6 @@
 ### About
 StateInterpolation module builds upon the session module allowing you to synchronize instances within a grid.
-All [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#events), [Variables](), [Options](), [Method]() are scopped to the session, it's prototype.
+All [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#events), [Variables](), [Options](), [Method]() are scopped to the session.
 &nbsp;
 
 ### Prerequisite Modules
@@ -8,6 +8,7 @@ All [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation
 &nbsp;
 
 ### Documentation
+* [Initiate](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#initiate)
 * [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#events)
 	* ["step"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononstep)
 	* ["playerReconcile"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononplayerreconcile)
@@ -27,6 +28,12 @@ All [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation
 	* [.drawGrid([timer], [callback])](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessionstarttimer-callback)
 &nbsp;
 
+# Initiate
+[Session](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session) module must be present before passing into [Net](https://github.com/BahamaGames/BGMFTempWiki/wiki/Net).
+```gml
+net = new Net(Session, StateInterpolation)
+```
+***
 # Events
 ### session.on("step")
 
