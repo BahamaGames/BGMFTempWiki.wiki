@@ -1,6 +1,6 @@
 ### About
 StateInterpolation module builds upon the session module allowing you to synchronize instances within a grid.
-All [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#events), [Variables](), [Options](), [Method]() are scopped to the session.
+All [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#events), [Options and Variables](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#optionsandvariables), [Method]() are scopped to the session.
 &nbsp;
 
 ### Prerequisite Modules
@@ -17,9 +17,7 @@ All [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation
 	* ["instanceDestroy"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononinstancedestroy)
 	* ["processInputs"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononprocessinputs)
 	* ["validateInput"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononvalidateinput)
-	
-* [Variables](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#variables)
-* [Options](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#options)
+* [Options and Variables](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#optionsandvariables)
 * [Functions]()
 * [Methods](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#methods)
 	* [.instanceInit(opts)](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessionsetoptionsopts)
@@ -179,4 +177,22 @@ session.on("validateInput", function(input){return true;};
 ```
 This assigns a callback function to the session `"validateInput"` event. Since an event was provided it overrided the default so we must manually 
 check the input state returning a bool on if we should process their input or not. In this case we accept their input's as is.
+***
+# Options and Variables
+The following options can be set using [session.setOptions()](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessionsetoptionsopts), the variables can also be used for read purposes.
+| Key-Variable | Type | Description | Default Value |
+| --- | --- | --- | --- |
+| connectionIsDirect | bool | Whether the connection between server, and client is direct | true |
+| gridX | real | The x position of the grid within the room. CANNOT be less than 0 or greater than `room_width` | 0 |
+| gridY | real | The y position of the grid within the room. CANNOT be less than 0 or greater than `room_height` | 0 |
+| gridWidth | real | The width of the grid. CANNOT be less than or equal to 0 or greater than  | `room_width` |
+| gridHeight | real | The height of the grid. CANNOT be less than or equal to 0 or greater than  | `room_height` |
+| chunkWidth | real | The width of each chunk. CANNOT be less than or equal to 0 or greater than  | `room_width` |
+| chunkHeight | real | The height of each chunk. CANNOT be less than or equal to 0 or greater than  | `room_height` |
+| maxProcessInputs | real | How many inputs can the server process within a single step | `all` |
+| maxReconciliation | real | How many frames can the local player reconcilate within a signe step, if exceeds will simply snap to state | `all` |
+| serverFps | real | How fast should the server update it's state | `game_get_speed(gamespeed_fps)` |
+| serverTickrate | real | How often should the server send state updates to players | `game_get_speed(gamespeed_fps)` |
+| clientFps | real | How fast should the client update it's state | `game_get_speed(gamespeed_fps)` |
+| clientTickrate | real | How often should the client send their inputs to the server | `game_get_speed(gamespeed_fps)` |
 ***
