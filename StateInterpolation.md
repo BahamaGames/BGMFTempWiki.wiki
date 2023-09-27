@@ -1,31 +1,30 @@
 ### About
 StateInterpolation module builds upon the session module allowing you to synchronize instances within a grid.
-All [Events](), [Variables](), [Options](), [Method]() are scopped to the session, it's prototype.
+All [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#events), [Variables](), [Options](), [Method]() are scopped to the session, it's prototype.
 &nbsp;
 
 ### Prerequisite Modules
-* Session
+* [Session](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session)
 &nbsp;
 
 ### Documentation
-* [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#events)
-	* ["step"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessiononstarting)
-	* ["playerReconcile"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessiononprestart)
-	* ["instanceCreate"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessiononstarted)
-	* ["instanceUpdate"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessiononstopping)
-	* ["instanceDestroy"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessiononpreStop)
-	* ["processInputs"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessiononstopped)
-	* ["validateInput"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessiononstopped)
-	* ["finalize"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessiononstopped)
+* [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#events)
+	* ["step"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononstep)
+	* ["playerReconcile"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononplayerreconcile)
+	* ["instanceCreate"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononinstancecreate)
+	* ["instanceUpdate"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononinstanceupdate)
+	* ["instanceDestroy"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononinstancedestroy)
+	* ["processInputs"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononprocessinputs)
+	* ["validateInput"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononvalidateinput)
 	
-* [Variables](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#variables)
-* [Options](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#options)
+* [Variables](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#variables)
+* [Options](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#options)
 * [Functions]()
-* [Methods](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#methods)
-	* [.instanceInit(opts)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessionsetoptionsopts)
-	* [.instanceLerp([status])](https://github.com/BahamaGames/BGMFTempWiki/wiki/session#sessionreadystatus)
-	* [.instanceUpdate()](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessioneveryoneisready)
-	* [.drawGrid([timer], [callback])](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessionstarttimer-callback)
+* [Methods](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#methods)
+	* [.instanceInit(opts)](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessionsetoptionsopts)
+	* [.instanceLerp([status])](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessionreadystatus)
+	* [.instanceUpdate()](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessioneveryoneisready)
+	* [.drawGrid([timer], [callback])](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessionstarttimer-callback)
 &nbsp;
 
 # Events
