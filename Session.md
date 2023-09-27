@@ -171,9 +171,9 @@ This assigns a callback function to a socket session `"finish"` event, displayin
 | riftSlowInterval | real | | 0 |
 | riftSlowThreshold | real | | 0 |
 | frameSkipEnabled | bool | Whether or not to process an additional frame if the game is running below 60fps. | true |
-| maxInputsPerPacket | real | How many inputs can be bundled up to send to the server. | 20 |
+| maxInputsPerPacket | real | How many inputs can be bundled up to send to the server. | `all` |
 | maxPredictions | real | How far ahead can the local player progress without remote state. | 300 |
-| maxInstanceReactivationPerTick | real | In the case of creating an instance before the session was finalized, and instance's where cached. How many instance's to reactive per tick. | 20 |
+| maxInstanceReactivationPerTick | real | In the case of creating an instance before the session was finalized, and instance's where cached. How many instance's to reactive per tick. | `all` |
 | processServerInput | bool | Whether or not the server should process their own local inputs. | false |
 
 ***
