@@ -7,15 +7,15 @@ function onEvent(data, socket)
     {
         var 
         packet = data.payload,
-        event  = global.events[$ packet[$ "event"]];
+        event  = asset_get_index(packet[$ "event"]);
 
-        if(event != undefined) event(packet[$ "payload"], socket);
+        if(event != -1) event(packet[$ "payload"], socket);
     }
 }
 ```
-Create a struct that holds all event callbacks. in our case we added one named chat.
+Create a event callback for onChat.
 ```gml
-global.events[$ "chat"] = function(payload, socket)
+function onChat(payload, socket)
 {
     show_debug_message($"[{socket.displayName}] sent a message: {payload.message}");
     //can respond back to socket. suggest to incorporate jrpc spec.
