@@ -2,7 +2,7 @@ Create a event listener that processes json packets
 ```gml
 function onEvent(data, socket)
 {
-    //data.type can be either 'json' or 'buffer', we're using json
+    //data.type can either be 'json' or 'buffer', we're using json
     if(data.type == "json")
     {
         var 
