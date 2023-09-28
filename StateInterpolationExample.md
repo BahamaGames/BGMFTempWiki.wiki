@@ -79,7 +79,7 @@ else {
 ```gml
 net	 = new Net(Session, StateInterpolation);
 
-if(get_string("Enter y" to create a server", "y") == "y")
+if(get_string("Enter y to create a server", "y") == "y")
 {
 	socket	= net.createServer();
 	
@@ -112,7 +112,6 @@ with(socket)
 	.drawText($"Current time: {currentTime}", 0, 40)
 	.drawText($"Connections: {socketsCount} / {backlog}")
 	.drawText($"Server time: {serverTime}")
-	.drawText($"REP Ping: {rep.ping}")
 	.drawText("", 0, undefined, 0);
 		
 	forEachSocket(function(net_)
