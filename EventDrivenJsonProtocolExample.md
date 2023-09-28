@@ -35,7 +35,7 @@ server
 .on("connection", function(s)
 {    
     s.sendJson({
-        event: "chat",
+        event: "onChat",
         payload: {message: "HelloWorld"}
     });
 })
@@ -50,7 +50,7 @@ client
 .on("ready", function()
 {
     sendJson({
-        event: "chat",
+        event: "onChat",
         payload: {message: "HelloWorld"}
     });
 })
