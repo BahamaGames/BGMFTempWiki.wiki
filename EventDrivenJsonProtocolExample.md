@@ -13,7 +13,7 @@ function onEvent(data, socket)
     }
 }
 ```
-Create an event callback named chat
+Create a struct that holds all event callbacks. in our case we added one named chat.
 ```gml
 global.events[$ "chat"] = function(payload, socket)
 {
