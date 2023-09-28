@@ -27,7 +27,7 @@ Create the net interface
 net = new Net();
 ```
 ***
-Create a server, listening for clients connection, sending a json packet that contains the chat event to the socket.
+Create a server, listening for client connections, sending a HelloWorld message using json packet that contains the chat event, to the socket.
 ```gml
 server = net.createServer();
 server
@@ -42,7 +42,7 @@ server
 .listen();
 ```
 ***
-Create a client, sending a json packet that contains the chat event to the server.
+Create a client, sending a HelloWorld message using json packet that contains the chat event, to the server.
 ```gml
 client = net.createConnection();
 client
