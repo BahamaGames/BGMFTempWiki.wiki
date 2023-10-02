@@ -42,13 +42,21 @@ buffer = buffer_create(1, buffer_fixed, 0);
 buffer_write(buffer, buffer_u8, 0);
 ```
 
-Send a json packet to the socket
+Send a json packet to the socket.
 ```gml
 socket_.sendJson({text: "Test message"});
 ```
-Send a binary packet to the socket
+Server broadcasting a json packet to all sockets.
 ```gml
-socket_.sendBuffer(buffer, buffer_get_size(buffer));
+socket.broadcastJson({text: "Test message"});
+```
+Send a binary packet to the socket.
+```gml
+socket_.sendBuffer(buffer);
+```
+Server broadcasting a buffer packet to all sockets.
+```gml
+socket.broadcastBuffer(buffer);
 ```
 ***
 # Reading packets
