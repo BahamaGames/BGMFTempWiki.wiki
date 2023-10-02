@@ -7,6 +7,7 @@ Session module builds upon the [Net](https://github.com/BahamaGames/BGMFTempWiki
 &nbsp;
 
 ### Sync Modules
+* [Lockstep](https://github.com/BahamaGames/BGMFTempWiki/wiki/Lockstep)
 * [StateInterpolation](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation)
 
 ### Documentation
