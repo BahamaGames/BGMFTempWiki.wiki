@@ -18,6 +18,7 @@ Session module builds upon the [Net](https://github.com/BahamaGames/BGMFTempWiki
 		* ["stopping"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#stopping)
 		* ["preStop"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#preStop)
 		* ["stopped"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#stopped)
+        * ["encodeInputStruct"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#encodeinputstruct)
 	
 	2. [Socket](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#socket)
 		* ["ready"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#ready)
@@ -109,6 +110,27 @@ Triggers when the session has stopped
 session.on("stopped", function(){show_debug_message("Session stopped");};
 ```
 This assigns a callback function to the session `"stopped"` event, displaying a message once it's triggered.
+***
+### "encodeInputStruct"
+
+Triggers before inputs are sent, encoding the updated inputs that were provided using [.defineInputs(callback)](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessiondefineinputscallback). You can remove this event and manually set the values accordingly to save on some cpu.
+***
+**Example:**
+```gml
+session
+.removeAllListeners("encodeInputStruct")
+.defineInputs(function(i)
+{
+	var k	= keyboard_check(vk_right);
+	i.right = k;
+	right	= [buffer_bool, k];
+	
+	k	= keyboard_check(vk_left);
+	i.left	= k;
+	left	= [buffer_bool, k];
+})
+```
+This removes removes the middleware `"encodeInputStruct"` from encoding the input struct that will be sent, and manually updates the input struct within the definition callback.
 ***
 ## Socket
 These events are triggered within the specify socket `session` scope.
