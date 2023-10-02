@@ -1,5 +1,5 @@
 ### About
-Session module builds upon the net module allowing you to create sessions, and introduces the core functionality to grouping, instance sync methods.
+Session module builds upon the [Net](https://github.com/BahamaGames/BGMFTempWiki/wiki/Net) module allowing you to create sessions, and introduces the core functionality to grouping, instance sync methods.
 &nbsp;
 
 ### Prerequisite Modules
@@ -12,16 +12,16 @@ Session module builds upon the net module allowing you to create sessions, and i
 ### Documentation
 * [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#events)
 	1. [Core](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#core)
-		* ["starting"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessiononstarting)
-		* ["preStart"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessiononprestart)
-		* ["started"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessiononstarted)
-		* ["stopping"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessiononstopping)
-		* ["preStop"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessiononpreStop)
-		* ["stopped"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#sessiononstopped)
+		* ["starting"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#starting)
+		* ["preStart"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#prestart)
+		* ["started"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#started)
+		* ["stopping"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#stopping)
+		* ["preStop"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#preStop)
+		* ["stopped"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#stopped)
 	
 	2. [Socket](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#socket)
-		* ["ready"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#socketsessiononready)
-		* ["finish"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#socketsessiononfinish)
+		* ["ready"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#ready)
+		* ["finish"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#finish)
 * [Variables](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#variables)
 * [Options](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#options)
 * [Methods](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session#methods)
@@ -40,7 +40,8 @@ Session module builds upon the net module allowing you to create sessions, and i
 
 # Events
 ## Core
-### session.on("starting")
+These events are triggered within the local socket scope `session`
+### "starting"
 
 Triggers when the session has been requested to start
 		
@@ -55,7 +56,7 @@ session.on("starting", function(t){show_debug_message($"Session starting in {t} 
 This assigns a callback function to the session `"starting"` event, displaying a message once it's triggered.
 ***
 
-### session.on("preStart")
+### "preStart"
 
 Triggers when the session is just about to start
 		
@@ -65,7 +66,7 @@ session.on("preStart", function(t){show_debug_message("Session about to start");
 ```
 This assigns a callback function to the session `"preStart"` event, displaying a message once it's triggered.
 ***
-### session.on("started")
+### "started"
 
 Triggers when the session has started
 		
@@ -75,7 +76,7 @@ session.on("started", function(t){show_debug_message("Session started");};
 ```
 This assigns a callback function to the session `"started"` event, displaying a message once it's triggered.
 ***
-### session.on("stopping")
+### "stopping"
 
 Triggers when the session has been requested to stop
 		
@@ -89,7 +90,7 @@ session.on("stopping", function(t){show_debug_message($"Session stopping in {t} 
 ```
 This assigns a callback function to the session `"stopping"` event, displaying a message once it's triggered.
 ***
-### session.on("preStop")
+### "preStop"
 
 Triggers when the session is just about to stop
 		
@@ -99,7 +100,7 @@ session.on("preStop", function(){show_debug_message("Session about to stop");};
 ```
 This assigns a callback function to the session `"preStop"` event, displaying a message once it's triggered.
 ***
-### session.on("stopped")
+### "stopped"
 
 Triggers when the session has stopped
 		
@@ -110,7 +111,8 @@ session.on("stopped", function(){show_debug_message("Session stopped");};
 This assigns a callback function to the session `"stopped"` event, displaying a message once it's triggered.
 ***
 ## Socket
-### socket.session.on("ready")
+These events are triggered within the specify socket `session` scope.
+### "ready"
 
 Triggers when a player has toggled their `isReady` status
 
@@ -125,7 +127,7 @@ socket.session.on("ready", function(s){show_debug_message($"{displayName} has to
 ```
 This assigns a callback function to a socket session `"ready"` event, displaying a message once it's triggered.
 ***
-### socket.session.on("finish")
+### "finish"
 
 Triggers when the player has finished their session, and is waiting for others. Their `isFinish` status is updated.
 
@@ -140,6 +142,7 @@ This assigns a callback function to a socket session `"finish"` event, displayin
 ***
 &nbsp;
 # Variables
+`RemoteAccess` represents whether the key is accessible by all sockets or just the local.
 | Key | Type | Description | RemoteAccess|
 | --- | --- | --- | --- |
 | state | string | The current state the session is in. `"starting", "started", "stopping", "stopped"` | false |
@@ -171,13 +174,13 @@ This assigns a callback function to a socket session `"finish"` event, displayin
 | Key | Type | Description | Default Value
 | --- | --- | --- | --- |
 | userStepEvent | real | User event index that all instances simulate their step event. | 0 |
-| riftSlowInterval | real | | 0 |
-| riftSlowThreshold | real | | 0 |
+| riftSlowInterval | real | How many frames must pass before the game can drop a frame. | 7 |
+| riftSlowThreshold | real | How many frames ahead can the game progress before it slows down. | 2.5 |
 | frameSkipEnabled | bool | Whether or not to process an additional frame if the game is running below 60fps. | true |
 | maxInputsPerPacket | real | How many inputs can be bundled up to send to the server. | `all` |
 | maxPredictions | real | How far ahead can the local player progress without remote state. | 300 |
 | maxInstanceReactivationPerTick | real | In the case of creating an instance before the session was finalized, and instance's where cached. How many instance's to reactive per tick. | `all` |
-| processServerInput | bool | Whether or not the server should process their own local inputs. | false |
+| processServerInput | bool | Whether or not the server should process their own inputs. | false |
 
 ***
 &nbsp;
@@ -186,7 +189,7 @@ This assigns a callback function to a socket session `"finish"` event, displayin
 
 Sets session options.
 
-> **NOTE:** <br /> Options should be set before finalization, and starting, and the keys should be used for **READ ONLY** purposes.
+> **NOTE:** <br /> Options should be set before finalization, and `"starting"` event. The keys should be used for **READ ONLY** purposes.
 
 **Returns:** Session
 
@@ -339,7 +342,7 @@ This passes in a object asset named objPlayer to set as player's object.
 ***
 Assigns the provided socket `.player` key the instance id
 
-> **NOTE:** <br /> This method is scopped to the socket directly rather than socket.session.
+> **NOTE:** <br /> This method is scoped to the socket directly rather than socket.session.
 
 ### .bindPlayer(socket, id)
 
@@ -358,7 +361,7 @@ This passes in a socket at index 0, or 1 depending on if the local socket `isHos
 ***
 Unset the socket's `.player` key
 
-> **NOTE:** <br /> This method is scopped to the socket directly rather than socket.session.
+> **NOTE:** <br /> This method is scoped to the socket directly rather than socket.session.
 
 ### .unbindPlayer(socket)
 
@@ -376,7 +379,7 @@ This passes in a socket at index 0, or 1 depending on if the local socket `isHos
 ***
 Iterates over provided objects instances executing the callback. Can optional provide an argument to pass through.
 
-> **NOTE:** <br /> This method is scopped to the socket directly rather than socket.session, and the callback function will be executed within the objects scope
+> **NOTE:** <br /> This method is scoped to the socket directly rather than socket.session, and the callback function will be executed within the objects scope
 
 ### .forEachInstance(obj, callback, [arg])
 
