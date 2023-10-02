@@ -3,8 +3,8 @@ BGMF is an event driven micro service framework where both client, and game serv
 The core framework functionality is centered around ```events``` similar to js EventEmitter. Some modules are also prerequisites to utilize, further info on them would be found in respective repos. This is a general overview of collective modules.
 
 # Features
-* Logging (Optional Sentry)
-* ProtoBuilder
+* [Logger](https://github.com/BahamaGames/Logger)
+* [ProtoBuilder]()
 * Instance pooling
 * Fluent interface
 
