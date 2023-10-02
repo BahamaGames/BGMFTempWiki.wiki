@@ -1,4 +1,4 @@
-An example of using the [Session](), and [StateInterpolation]() module in a more define context.
+An example of using the [Session](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session), and [StateInterpolation](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation) module in a more define context.
 ***
 
 # Events
@@ -107,21 +107,23 @@ event_user(1);
 ```gml
 with(socket)
 {
-	net
+	net.logger
 	.drawText($"Fps {fps}", 0, 0, 0)
-	.drawText($"Current time: {currentTime}", 0, 40)
+	.drawText($"Local frame: {session.localFrame}")
+	.drawText($"Real frame: {session.realFrame}")
 	.drawText($"Connections: {socketsCount} / {backlog}")
-	.drawText($"Server time: {serverTime}")
 	.drawText("", 0, undefined, 0);
 		
-	forEachSocket(function(net_)
+	forEachSocket(function(prototype_)
 	{
-		net_
+		prototype_
 		.drawText("")
 		.drawText($"Id: {uuid}")
 		.drawText($"displayName: {displayName}")
-		.drawText($"Ping: {self[$ "ping"] ?? 0}")
-	}, net);
+		.drawText($"bytesRead: {bytesRead}")
+		.drawText($"bytesWritten: {bytesWritten}")
+		.drawText($"Ping: {ping}")
+	}, net.logger);
 }
 ```
 ***
