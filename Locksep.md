@@ -10,7 +10,7 @@ All [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation
 ### Documentation
 * [Initiate](https://github.com/BahamaGames/BGMFTempWiki/wiki/Lockstep#initiate)
 * [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/Lockstep#events)
-	* ["step"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#step)
+	* ["step"](https://github.com/BahamaGames/BGMFTempWiki/wiki/Lockstep#step)
 * [Options and Variables](https://github.com/BahamaGames/BGMFTempWiki/wiki/Lockstep#options-and-variables)
 &nbsp;
 
