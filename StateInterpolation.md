@@ -1,6 +1,6 @@
 ### About
-StateInterpolation module builds upon the session module allowing you to synchronize instances within a grid.
-All [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#events), [Options and Variables](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#options-and-variables), [Method]() are scopped to the session.
+StateInterpolation module builds upon the [Session](https://github.com/BahamaGames/BGMFTempWiki/wiki/Session) module allowing you to synchronize instances within a grid.
+All [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#events), [Options and Variables](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#options-and-variables), [Method]() are scoped to the session.
 &nbsp;
 
 ### Prerequisite Modules
@@ -11,13 +11,13 @@ All [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation
 * [Initiate](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#initiate)
 * [Enums](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#enums)
 * [Events](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#events)
-	* ["step"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononstep)
-	* ["playerReconcile"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononplayerreconcile)
-	* ["instanceCreate"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononinstancecreate)
-	* ["instanceUpdate"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononinstanceupdate)
-	* ["instanceDestroy"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononinstancedestroy)
-	* ["processInputs"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononprocessinputs)
-	* ["validateInput"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#sessiononvalidateinput)
+	* ["step"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#step)
+	* ["playerReconcile"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#playerreconcile)
+	* ["instanceCreate"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#instancecreate)
+	* ["instanceUpdate"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#instanceupdate)
+	* ["instanceDestroy"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#instancedestroy)
+	* ["processInputs"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#processinputs)
+	* ["validateInput"](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#validateinput)
 * [Options and Variables](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#options-and-variables)
 * [Functions]()
 * [Methods](https://github.com/BahamaGames/BGMFTempWiki/wiki/StateInterpolation#methods)
@@ -36,35 +36,51 @@ net = new Net(Session, StateInterpolation)
 # Enums
 | SI_CHUNK |
 | --- |
-| Access a chunk within the grid data |
+| Access information on a chunk within the grid. |
 
-| Constant | Description | Example |
+| Constant | Type | Description |
 | --- | --- | --- |
-| X | The chunk's x index within the grid array | grid[inst.bgChunkId[SI_CHUNK.X]] |
-| Y | The chunk's y index within the grid array | grid[inst.bgChunkId[SI_CHUNK.X], inst.bgChunkId[SI_CHUNK.Y]] |
-| INSTANCES | The chunk's instance list within the grid array | grid[inst.bgChunkId[SI_CHUNK.X], inst.bgChunkId[SI_CHUNK.Y]][SI_CHUNK.INSTANCES] |
-| PLAYERS | The chunk's player list within the grid array | grid[inst.bgChunkId[SI_CHUNK.X], inst.bgChunkId[SI_CHUNK.Y]][SI_CHUNK.PLAYERS] |
+| X | real | The chunk's x position within the room. |
+| Y | real | The chunk's y position within the room. |
+| X2 | real | The chunk's x + width position within the room. |
+| Y2 | real | The chunk's y + height position within the room. |
+| INSTANCES | ds_list | A list of instances within the chunk. |
+| PLAYERS | ds_list | A list of player instances within the chunk. |
+
+**Example:**
+```gml
+var instances = grid[0][1][SI_CHUNK.INSTANCES];
+```
+This acquires the instance ds_list from the chunk located at row 0, column 1.
+***
 
 | SI_INSTANCE_INIT_FLAGS |
 | --- |
-| Assigns flags to instances to control how they should be managed |
+| Assigns flags to instances to control how they should be managed. |
 
 | Constant | Description |
 | --- | --- |
-| MASK | Mask for all related bitflags |
-| RELOAD_ROOM_INSTANCE | Set whether to reload instance's that were placed within the room via the room editor |
-| SYNC | Set whether to sync the instance state |
-| ONE_TIME_SYNC | Set whether to only sync the instance once per player |
-| IS_PLAYER | A composite flag of SYNC + RECONCILIATE + INTERPOLATE |
-| IS_PROJECTILE | A composite flag of ONE_TIME_SYNC |
-| INTERPOLATE | Set whether the instance should interpolate between states `(ONLY EFFECTS PLAYER INSTANCES)` |
-| RECONCILIATE | Set whether the instance should reconcile with the server `(ONLY EFFECTS PLAYER INSTANCES)` |
-| EXTRAPOLATE | Set whether the instance should extrapolate their state |
+| MASK | Mask for all related bitflags. |
+| RELOAD_ROOM_INSTANCE | Set whether to reload instances that were placed within the room via the room editor. |
+| SYNC | Set whether to sync the instance state. |
+| ONE_TIME_SYNC | Set whether to only sync the instance once per player. |
+| IS_PLAYER | A composite flag of SYNC + RECONCILIATE + INTERPOLATE. |
+| IS_PROJECTILE | A composite flag of ONE_TIME_SYNC. |
+| INTERPOLATE | Set whether the instance should interpolate between states. `(ONLY EFFECTS PLAYER INSTANCES)` |
+| RECONCILIATE | Set whether the instance should reconcile with the server. `(ONLY EFFECTS PLAYER INSTANCES)` |
+| EXTRAPOLATE | Set whether the instance should extrapolate their state. |
+
+**Example:**
+```gml
+//[Player object create event]
+socket.instanceInit(id, SI_INSTANCE_INIT_FLAGS.IS_PLAYER);
+```
+This sets the instance's sync method to that of a player object.
 ***
 # Events
-### session.on("step")
+### "step"
 
-Trggers every frame updating game state
+Triggers every frame updating game state
 
 > **NOTE:** <br /> If provided before session was finalized. We must manually run instance's user event we wish to sync.
 
@@ -80,12 +96,12 @@ session.on("step", function(f)
 	session_step_event(); 
 };
 ```
-This assigns a callback function to the session `"step"` event. Since an event was provided it overrided the default so we must manually process
+This assigns a callback function to the session `"step"` event. Since an event was provided it override the default so we must manually process
 the game state. We did so by executing [session_step_event]().
 ***
-### session.on("playerReconcile")
+### "playerReconcile"
 
-Triggers when the local player receives the authorative state from the server
+Triggers when the local player receives the authoritative state from the server
 
 > **NOTE:** <br /> If provided before session was finalized. We must manually reconcile the player's state.
 
@@ -102,10 +118,10 @@ session.on("playerReconcile", function(inst, state)
 	instance_state_apply(inst, state);
 };
 ```
-This assigns a callback function to the session `"playerReconcile"` event. Since an event was provided it overrided the default so we must manually 
+This assigns a callback function to the session `"playerReconcile"` event. Since an event was provided it override the default so we must manually 
 reconcile the player's state. We did so by executing [instance_state_apply]().
 ***
-### session.on("instanceCreate")
+### "instanceCreate"
 
 Triggers when a new instance was detected during `"loadState"` event
 
@@ -123,12 +139,12 @@ session.on("instanceCreate", function(state)
 	return bg_instance_create_depth(state.x, state.y, state.depth, asset_get_index(state.bgObjectName), state);
 };
 ```
-This assigns a callback function to the session `"instanceCreate"` event. Since an event was provided it overrided the default so we must manually 
+This assigns a callback function to the session `"instanceCreate"` event. Since an event was provided it override the default so we must manually 
 create the instance at the desired state. We did so by executing [bg_instance_create_depth]().
 ***
-### session.on("instanceUpdate")
+### "instanceUpdate"
 
-Triggers when the local player receives the authorative state from the server
+Triggers when the local player receives the authoritative state from the server
 
 > **NOTE:** <br /> If provided before session was finalized. We must manually update the instance's state.
 
@@ -145,12 +161,12 @@ session.on("instanceUpdate", function(inst, state)
 	instance_state_apply(inst, state);
 };
 ```
-This assigns a callback function to the session `"instanceUpdate"` event. Since an event was provided it overrided the default so we must manually 
+This assigns a callback function to the session `"instanceUpdate"` event. Since an event was provided it override the default so we must manually 
 update the instance's state. We did so by executing [instance_state_apply]().
 ***
-### session.on("instanceDestroy")
+### "instanceDestroy"
 
-Triggers when the local player receives the authorative state from the server, and detects an instance shouldnt exists.
+Triggers when the local player receives the authoritative state from the server, and detects an instance shouldnt exists.
 
 > **NOTE:** <br /> If provided before session was finalized. We must manually "destroy" the instance.
 
@@ -166,10 +182,10 @@ session.on("instanceDestroy", function(inst, state)
 	bg_instance_destroy(inst);
 };
 ```
-This assigns a callback function to the session `"instanceDestroy"` event. Since an event was provided it overrided the default so we must manually 
+This assigns a callback function to the session `"instanceDestroy"` event. Since an event was provided it override the default so we must manually 
 "destroy" the instance(remove it from session instances). We did so by executing [bg_instance_destroy]().
 ***
-### session.on("processInputs")
+### "processInputs"
 
 Triggers when the local player is about to send their inputs.
 
@@ -178,19 +194,20 @@ Triggers when the local player is about to send their inputs.
 | Argument | Type | Description |
 | --- | --- | --- |
 | inputs | struct | A struct with the current state of player's inputs |
+| id | Object Instance | The player's instance id |
 		
 **Example:**
 ```gml
-session.on("processInputs", function(input)
+session.on("processInputs", function(input, inst)
 {
 	show_debug_message($"Checking if any inputs were pressed");
-	return session_inputs_pressed(inst);
+	return session_inputs_pressed(input);
 };
 ```
-This assigns a callback function to the session `"processInputs"` event. Since an event was provided it overrided the default so we must manually 
+This assigns a callback function to the session `"processInputs"` event. Since an event was provided it override the default so we must manually 
 check the input state returning a bool on if we should send the input or not. We did so by executing [session_inputs_pressed]() returning it's value.
-***
-### session.on("validateInput")
+
+### "validateInput"
 
 Triggers when the server received inputs from a player
 
@@ -204,7 +221,7 @@ Triggers when the server received inputs from a player
 ```gml
 session.on("validateInput", function(input){return true;};
 ```
-This assigns a callback function to the session `"validateInput"` event. Since an event was provided it overrided the default so we must manually 
+This assigns a callback function to the session `"validateInput"` event. Since an event was provided it override the default so we must manually 
 check the input state returning a bool on if we should process their input or not. In this case we accept their input's as is.
 ***
 # Options and Variables
