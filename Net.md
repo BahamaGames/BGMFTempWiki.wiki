@@ -62,7 +62,7 @@ This creates a [socket](https://github.com/BahamaGames/BGMFTempWiki/wiki/Socket)
 ***
 ### .destroy()
 
-Destroys the net instance stooping all [servers](https://github.com/BahamaGames/BGMFTempWiki/wiki/Server), and [sockets](https://github.com/BahamaGames/BGMFTempWiki/wiki/Socket) cleaning up data.
+Destroys the net instance stopping all [servers](https://github.com/BahamaGames/BGMFTempWiki/wiki/Server), and [sockets](https://github.com/BahamaGames/BGMFTempWiki/wiki/Socket) cleaning up data.
 
 **Returns:** N/A
 
